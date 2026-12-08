@@ -11,3 +11,7 @@ uvicorn==0.34.2
 pydantic==2.14.2
 sqlalchemy==2.0.44
 psycopg[binary]==3.2.10
+
+google-genai
+python-dotenv
+httpx

@@ -6,6 +6,11 @@ __pycache__/
 .venv*/
 venv*/
 
+# Claves y configuración local
+
+
+.env
+
 # Jupyter
 .ipynb_checkpoints/
 
@@ -20,8 +25,8 @@ Thumbs.db
 
 # Frontend
 node_modules/
-dist/
-.pytest_cache/
+frontend/dist/
+* .pytest_cache/
 
 # Base de datos local (SQLite) de la API
 datos_app.db

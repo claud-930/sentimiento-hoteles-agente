@@ -41,6 +41,9 @@ from sqlalchemy.orm import Session
 from api import bd, seguridad
 from api.bd import Habitacion, ResenaHuesped, Reserva, Usuario
 from src.nlp.preprocesamiento import normalizar, pasos
+from api.agente.rutas import router as agente_router
+
+
 
 MAX_CARACTERES = 5000
 
@@ -103,6 +106,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Sentimiento de reseñas de hoteles", version="1.0.0",
               description="Clasifica una reseña en negativo, neutro o positivo.",
               lifespan=lifespan, redoc_url=None)
+
 
 # FastAPI carga ReDoc desde el CDN con la etiqueta "redoc@next", que ahora apunta a la
 # versión 3 en pruebas (un módulo ES) y deja /redoc en blanco. Se fija la versión 2 estable.
@@ -178,6 +182,8 @@ def solo_admin(usuario: Usuario = Depends(usuario_actual)) -> Usuario:
     if usuario.rol != "admin":
         raise HTTPException(status_code=403, detail="Solo el administrador puede usar esta función.")
     return usuario
+
+app.include_router(agente_router, dependencies=[Depends(solo_admin)])
 
 
 def usuario_publico(usuario: Usuario) -> dict:
