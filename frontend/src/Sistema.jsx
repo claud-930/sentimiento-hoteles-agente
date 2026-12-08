@@ -4,6 +4,7 @@ import { pedir, pedirConReintentos } from './api'
 import { Reservas, ResenasHuespedes, Usuarios } from './Administracion'
 import { Barras, Preprocesamiento } from './Analisis'
 import { CLASES, FONDO_CLASE, Icono, NOTA, Seccion, TARJETA, TituloSeccion, porcentaje } from './comunes'
+import Agente from './Agente'
 
 const EJEMPLOS = [
   'Habitación sucia y personal grosero, no volvería nunca',
@@ -19,7 +20,12 @@ const SECCIONES = [
   { id: 'resenas', titulo: 'Reseñas de huéspedes', icono: 'estrella' },
   { id: 'reservas', titulo: 'Reservas', icono: 'calendario' },
   { id: 'usuarios', titulo: 'Usuarios', icono: 'usuarios' },
+  { id: 'usuarios', titulo: 'Usuarios', icono: 'usuarios' },
+  { id: 'agente', titulo: 'Agente de reseñas', icono: 'mensaje' },
+
+  
 ]
+
 const ENLACES = [
   { titulo: 'Repositorio en GitHub', href: 'https://github.com/b-boy-serginho/sentimiento-hoteles', icono: 'github' },
   { titulo: 'Documentación de la API (Swagger)', href: '/docs', icono: 'codigo' },
@@ -361,6 +367,10 @@ export default function Sistema({ usuario, onSalir, onVerLanding }) {
         <Seccion id="usuarios" alterna>
           <TituloSeccion descripcion="Cuentas del sistema. Los usuarios portal se registran desde la landing; un usuario desactivado no puede iniciar sesión y sus reseñas dejan de mostrarse.">Usuarios</TituloSeccion>
           <Usuarios usuarioActual={usuario} />
+        </Seccion>
+        <Seccion id="agente">
+          <TituloSeccion descripcion="Un agente que decide si pedir datos, clasificar una reseña con el modelo o responder una pregunta, y que pide tu aprobación antes de publicar una respuesta.">Agente de reseñas</TituloSeccion>
+          <Agente />
         </Seccion>
         <footer className="bg-fondo-alt px-6 py-6 text-center font-menu text-sm text-slate-500">
           Proyecto integrador · Tópicos Avanzados de Programación · UAGRM
