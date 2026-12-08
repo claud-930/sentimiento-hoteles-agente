@@ -6,7 +6,7 @@ El proyecto base (primer parcial) es una aplicación web que clasifica reseñas 
 
 - **Versión del proyecto base:** `<Sentimiento de reseñas de hoteles + Agente de IA v1.0.0 / `parcial-1` (commit `581c600`)>`
 - **Autor:** `<Claudia Evelin Tapia>`
-- **Repositorio:** https://github.com/b-boy-serginho/sentimiento-hoteles
+- **Repositorio:** https://github.com/claud-930/sentimiento-hoteles
 
 ---
 
